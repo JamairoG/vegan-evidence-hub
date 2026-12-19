@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vegan Evidence Guide</title>
+    <style>
+        :root { --bg: #ffffff; --text: #222222; --accent: #9e9e9e; --card-bg: #ffffff; --border: #eeeeee; --muted: #757575; --header-bg: #f8f8f8; }
+        body { font-family: sans-serif; line-height: 1.6; color: var(--text); background-color: var(--bg); margin: 0; padding: 0; }
+        header { background-color: var(--header-bg); color: var(--text); padding: 3rem 1rem; text-align: center; border-bottom: 1px solid var(--border); }
+        header h1 { margin: 0; font-size: 2.5rem; }
+        header p { margin: 0.5rem 0 0; color: var(--muted); font-size: 1.1rem; }
+        nav { display: flex; justify-content: center; background: var(--header-bg); padding: 1rem; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        nav a { margin: 0 1.5rem; text-decoration: none; color: var(--text); font-weight: 600; }
+        nav a:hover { color: var(--accent); }
+        .container { max-width: 900px; margin: 3rem auto; padding: 0 1.5rem; }
+        section { margin-bottom: 5rem; }
+        h2 { font-size: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; color: var(--text); }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .card h3 { margin-top: 0; font-size: 1.5rem; color: var(--text); }
+        .card .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; }
+        .card .pitch { font-style: italic; background: #f5f5f5; padding: 1.5rem; border-left: 5px solid var(--accent); margin: 1.5rem 0; color: #444; font-size: 1.1rem; }
+        .card .findings { font-size: 1rem; }
+        .card .metrics { display: inline-block; background: #f0f0f0; padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.85rem; margin-top: 1.5rem; color: var(--muted); }
+        .card a.source-link { display: block; margin-top: 1.5rem; font-size: 0.9rem; color: var(--accent); text-decoration: none; font-weight: bold; }
+        .supporting-box { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--border); }
+        .supporting-box h4 { margin: 0 0 1rem; font-size: 1rem; color: var(--muted); text-transform: uppercase; }
+        .supporting-item { margin-bottom: 0.8rem; font-size: 0.85rem; }
+        .supporting-item a { color: var(--text); text-decoration: none; font-weight: 500; }
+        .supporting-item a:hover { text-decoration: underline; color: var(--accent); }
+        footer { text-align: center; padding: 4rem 1rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+        @media (max-width: 600px) { header h1 { font-size: 1.8rem; } nav { flex-direction: column; align-items: center; } nav a { margin: 0.5rem 0; } }
+    </style>
+</head>
+<body id="top">
+<header><h1>The Vegan Evidence Guide</h1><p>A research-backed resource for health and the planet.</p></header>
+<nav><a href="#health">Health</a><a href="#environment">Environment</a><a href="#systemic">Systemic</a></nav>
+<div class="container" id="main-content"></div>
+<script>
+const researchData = [{"Category": "Health", "Title": "Associations between plant-based dietary patterns and risks of type 2 diabetes, cardiovascular disease, cancer, and mortality \u2013 a systematic review and meta-analysis", "Author": "Yeli Wang, et al.", "Year": "2023", "Type": "Meta-analysis", "Core Findings": "Higher adherence to plant-based patterns inversely associated with T2D, CVD, cancer, and mortality risk.", "Key Evidence/Metrics": "T2D RR 0.82, CVD RR 0.90, Cancer RR 0.88, Mortality RR 0.84", "Digestible Summary": "Adopting a plant-based diet can significantly lower your risk of type 2 diabetes, heart disease, and cancer.", "COI Status": "None detected", "Funding Source": "Not explicitly stated", "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10548756/"}, {"Category": "Environment", "Title": "Global Farm Animal Production and Global Warming: Impacting and Mitigating Climate Change", "Author": "Gowri Koneswaran, et al.", "Year": "2008", "Type": "Review", "Core Findings": "Animal agriculture contributes ~18% of human-induced GHG.", "Key Evidence/Metrics": "18% of human-induced GHG emissions", "Digestible Summary": "Animal agriculture is a leading driver of climate change, responsible for nearly 20% of global greenhouse gas emissions.", "COI Status": "None detected", "Funding Source": "Not explicitly stated", "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2367646/"}, {"Category": "Environment", "Title": "Is There Such a Thing As 'Better' Meat? It\u2019s Complicated", "Author": "Clara Cho, et al.", "Year": "2024", "Type": "Research Insight", "Core Findings": "Alternative systems (organic/grass-fed) can have higher GHG/land use due to lower productivity.", "Key Evidence/Metrics": "Higher GHG/land use per gram protein in alternative systems", "Digestible Summary": "While 'better' meat exists for welfare, it may actually have a larger carbon footprint due to lower production efficiency.", "COI Status": "None (WRI - NGO)", "Funding Source": "WRI (Non-profit)", "URL": "https://www.wri.org/insights/better-meat-sourcing-climate-environmental-impacts"}, {"Category": "Health", "Title": "Associations between plant-based dietary patterns and risks of T2D, CVD, cancer, and mortality", "Author": "Yeli Wang, et al.", "Year": "2023", "Type": "Meta-analysis", "Core Findings": "Inverse association between plant-based diet and T2D, CVD, cancer, and mortality.", "Key Evidence/Metrics": "T2D RR 0.82, CVD RR 0.90, Cancer RR 0.88, Mortality RR 0.84", "Digestible Summary": "Adopting a plant-based diet can significantly lower your risk of type 2 diabetes, heart disease, and cancer.", "COI Status": "None declared", "Funding Source": "None declared", "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10548756/"}, {"Category": "Health", "Title": "Association between Plant-Based Dietary Patterns and Risk of CVD", "Author": "Unknown", "Year": "2020", "Type": "Meta-analysis", "Core Findings": "Association between plant-based diets and CVD incidence.", "Key Evidence/Metrics": "N/A", "Digestible Summary": "Plant-based dietary patterns are linked to a lower risk of cardiovascular disease.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8624676/"}, {"Category": "Environment", "Title": "Environmental impact of plant-based animal product alternatives", "Author": "Unknown", "Year": "2023", "Type": "Review", "Core Findings": "Plant-based alternatives are substantially more sustainable than animal products.", "Key Evidence/Metrics": "Lower GHG, less land and water use.", "Digestible Summary": "Plant-based meat and dairy alternatives significantly reduce your environmental footprint.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://www.nature.com/articles/s43016-023-00795-w"}, {"Category": "Environment", "Title": "Sustainability of Plant-Based Dietary Patterns", "Author": "Unknown", "Year": "2022", "Type": "Review", "Core Findings": "PBAPAs are more environmentally sustainable than animal products.", "Key Evidence/Metrics": "Lower GHG, less land/water/energy.", "Digestible Summary": "Switching to plant-based alternatives can help mitigate climate change and resource depletion.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://www.sciencedirect.com/science/article/pii/S2666833522000612"}, {"Category": "Health", "Title": "Nutrient Intake and Status in Adults Consuming Plant-Based Diets Compared to Meat-Eaters", "Author": "Unknown", "Year": "2020", "Type": "Systematic Review", "Core Findings": "Plant-based diets have higher fiber/PUFA/folate but lower B12, D, Calcium, and Iron status.", "Key Evidence/Metrics": "B12 deficiency prevalence 44% in vegans; lower bone mineral density.", "Digestible Summary": "A plant-based diet is nutrient-dense but requires careful attention to Vitamin B12, Calcium, and Iron.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8746448/"}, {"Category": "Environment", "Title": "Environmental impacts of alternatives to animal-source foods", "Author": "Unknown", "Year": "2026", "Type": "Scoping Review", "Core Findings": "Alt-ASFs (alternatives) show significantly lower GHG, land, and water impacts compared to conventional animal-source foods.", "Key Evidence/Metrics": "Examined 125 studies on Alt-ASF impacts.", "Digestible Summary": "Alternatives to animal-based foods are key to reducing environmental pressure from agriculture.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://www.thelancet.com/journals/lanplh/article/PIIS2542-5196(26)00034-3/fulltext"}, {"Category": "Health", "Title": "Recent evidence on plant-based diets and risk of chronic noncommunicable diseases in adults: A systematic review and meta-analysis", "Author": "Unknown", "Year": "2026", "Type": "Meta-analysis", "Core Findings": "Plant-based diets are associated with lower odds of hypertension, type 2 diabetes, and dyslipidemia.", "Key Evidence/Metrics": "Hypertension OR 0.82, T2D OR 0.87, Dyslipidemia OR 0.87", "Digestible Summary": "Plant-based diets can lower the risk of high blood pressure, type 2 diabetes, and unhealthy cholesterol levels.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://www.sciencedirect.com/science/article/pii/S1871402126000305"}, {"Category": "Health", "Title": "The association between overall, healthy, and unhealthy plant-based diet indexes and risk of all-cause and cause-specific mortality: a systematic review and dose\u2013response meta-analysis of prospective cohort studies", "Author": "Unknown", "Year": "2025", "Type": "Systematic review and dose-response meta-analysis", "Core Findings": "Healthy plant-based diets (hPDI) reduce mortality from all causes, CVD, CHD, and cancer, whereas unhealthy ones (uPDI) increase risk.", "Key Evidence/Metrics": "hPDI all-cause mortality RR 0.86, uPDI all-cause mortality RR 1.20", "Digestible Summary": "Focusing on healthy plant foods significantly lowers mortality risk compared to unhealthy processed options.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://pubs.rsc.org/en/content/articlehtml/2025/fo/d4fo04741a"}, {"Category": "Environment", "Title": "The Environmental Sustainability of Plant-Based Dietary Patterns", "Author": "Unknown", "Year": "2023", "Type": "Review", "Core Findings": "Plant-based diets offer reduced GHG emissions, land use, and biodiversity loss.", "Key Evidence/Metrics": "Reduced GHG, land use, and biodiversity loss", "Digestible Summary": "Shifting to plant-based diets can significantly reduce greenhouse gases and land use, but the impact on water depends on what you eat.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://www.sciencedirect.com/science/article/pii/S0022316623065896"}, {"Category": "Systemic", "Title": "A systematic review of sustainable food systems identifies socio-economic pathways driving food systems transformations", "Author": "Daniel Chrisendo et al.", "Year": "2026", "Type": "Systematic Review", "Core Findings": "Identifies seven key food system transformations (e.g., diet change, food waste reduction) and the socio-economic drivers required for them.", "Key Evidence/Metrics": "Systematic review of 349 articles", "Digestible Summary": "Socio-economic drivers are critical for transitioning food systems toward sustainability, covering areas like diet change and food waste.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://doi.org/10.1038/s43016-026-01317-0"}, {"Category": "Systemic", "Title": "Global shift towards plant-based diets could reshape farming jobs and reduce labour costs worldwide", "Author": "Oxford University", "Year": "2025", "Type": "Research Insight", "Core Findings": "Adopting more plant-based diets could reduce global agricultural labour needs by 5\u201328%.", "Key Evidence/Metrics": "5\u201328% reduction in agricultural labour needs", "Digestible Summary": "A global shift toward plant-based diets could significantly change agricultural labor requirements and costs.", "COI Status": "None", "Funding Source": "Oxford University", "URL": "https://www.ox.ac.uk/"}, {"Category": "Systemic", "Title": "Cost and affordability of plant-based diets: global evidence from 2000 to 2025", "Author": "Unknown", "Year": "2026", "Type": "Systematic Review", "Core Findings": "Whole-food plant-based diets are generally associated with lower food expenditures than omnivorous diets.", "Key Evidence/Metrics": "Lower food expenditures across diverse populations", "Digestible Summary": "Eating a whole-food plant-based diet is often cheaper than eating meat and animal products.", "COI Status": "Not explicitly stated", "Funding Source": "Not explicitly stated", "URL": "https://www.academia.edu/"}];
+function render() {
+    const container = document.getElementById('main-content');
+    container.innerHTML = '';
+    const cats = {'Health': [], 'Environment': [], 'Systemic': []};
+    researchData.forEach(r => { if (r.Category && cats[r.Category]) cats[r.Category].push(r); });
+    Object.keys(cats).forEach(cat => {
+        const section = document.createElement('section');
+        section.id = cat.toLowerCase();
+        section.innerHTML = `<h2>${cat} Impact</h2>`;
+        const main = cats[cat].filter(r => !r.Title.includes('Supporting'));
+        const supp = cats[cat].filter(r => r.Title.includes('Supporting'));
+        if (main.length === 0) { section.innerHTML += '<p>Researching...</p>'; }
+        else {
+            main.forEach(r => {
+                const card = document.createElement('div'); card.className = 'card';
+                card.innerHTML = `<h3>${r.Title}</h3><div class="meta">${r.Author} (${r.Year}) | *${r.Type}*</div><div class="pitch">"${r['Digestible Summary']}"</div><div class="findings">${r['Core Findings']}</div><div class="metrics">${r['Key Evidence/Metrics']}</div><a href="${r.URL}" class="source-link" target="_blank">View Full Study &rarr;</a>`;
+                section.appendChild(card);
+            });
+            if (supp.length > 0) {
+                const box = document.createElement('div'); box.className = 'supporting-box';
+                box.innerHTML = '<h4>📚 Supporting Research</h4>';
+                supp.forEach(r => {
+                    const item = document.createElement('div'); item.className = 'supporting-item';
+                    item.innerHTML = `• <a href="${r.URL}">${r.Title}</a> (${r.Year}): ${r['Digestible Summary']}</a>`;
+                    box.appendChild(item);
+                });
+                section.appendChild(box);
+            }
+        }
+        container.appendChild(section);
+    });
+}
+render();
+</script>
+<footer>&copy; 2025 Vegan Evidence Guide</footer>
+</body></html>
